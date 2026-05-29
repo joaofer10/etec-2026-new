@@ -1,0 +1,35 @@
+body {
+    background-color: #000;
+    color: #0f0;
+    font-family: 'Fira Code', monospace;
+}
+
+#agentes {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    align-content: center;
+}
+
+.card{
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #0f0;
+    padding: 1rem;
+    background-color: #050505;
+    align-items: center;
+}
+
+.card img{
+    max-width: 100px;
+    height: auto;
+    border: 1px solid #0f0;
+}
+
+.glitch {
+    color: #ff0000;
+    font-style: italic;
+    font-weight: bold;
+    text-shadow: 2px 2px #00ffff;
+    font-family: 'Courier New', Courier, monospace;
+}

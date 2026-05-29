@@ -1,0 +1,36 @@
+CREATE TABLE aluno(
+    id_alu SERIAL INT PRIMARY KEY,
+    nome VARCHAR(100)
+);
+
+CREATE TABLE curso(
+    id_cur SERIAL INT PRIMARY KEY,
+    nome_cur VARCHAR(100)
+);
+
+CREATE TABLE notaCurso(
+   PRIMARY KEY(id_alu, id_cur) PRIMARY KEY,
+   FOREIGN KEY(id_alu) REFERENCES aluno(id_alu),
+   FOREIGN KEY(id_cur) REFERENCES curso(id_cur),
+   nota_final NUMERIC
+);
+
+ATV 2
+
+CREATE TABLE funcionario(
+    id_fun SERIAL INT PRIMARY KEY,
+    nome VARCHAR(100),
+    cargo VARCHAR(100) NOT NULL,
+);
+
+CREATE TABLE cargo(
+    id_car SERIAL INT PRIMARY,
+    nome VARCHAR(100),
+    FOREIGN KEY(id_fun) REFERENCES funcionario(id_fun)
+);
+
+CREATE TABLE salario(
+    id_sal SERIAL INT PRIMARY KEY,
+    salario_valor NUMERIC NOT NULL,
+    FOREIGN KEY(id_car) REFERENCES cargo(id_cargo)
+);

@@ -1,0 +1,26 @@
+CREATE TABLE categoria(
+   id_cat SERIAL PRIMARY KEY,
+   nome VARCHAR(50) NOT NULL,
+   ativo BOOLEAN DEFAULT TRUE
+);
+
+CREATE TABLE produto(
+   id_prod SERIAL PRIMARY KEY,
+   titulo VARCHAR(150) NOT NULL,
+   preco DECIMAL NOT NULL,
+   id_cat FOREIGN KEY(id_cat) REFERENCES categoria(id_cat) INT
+);
+
+
+CREATE TABLE usuario(
+   id_user SERIAL PRIMARY KEY,
+   username VARCHAR(50) NOT NULL,
+   email VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE postagem(
+   id_post SERIAL PRIMARY KEY,
+   titulo VARCHAR(150) NOT NULL,
+   conteudo VARCHAR(255) NOT NULL,
+   id_user FOREIGN(id_user) REFERENCES usuario(id_user) INT
+);
